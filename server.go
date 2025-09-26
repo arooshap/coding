@@ -138,7 +138,7 @@ func Server(config string, port, metricsPort int, logFile string, useX509, useX5
 	_rootCAs = RootCAs()
 
 	// load CRLs once and start refresher
-	revoked.Store(loadLocalCRLs("/etc/grid-security/certificates"))
+	revoked.Store(loadLocalCRLs("/etc/grid-security/certificates/*crl_url"))
 	startCRLRefresher("/etc/grid-security/certificates", 6*time.Hour)
 
 	// initialize ingress rules only once
